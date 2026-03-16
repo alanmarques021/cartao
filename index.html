@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alan Marques | Tera21</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080a12;
+      --surface: #0f1320;
+      --card: #131829;
+      --border: rgba(100, 200, 255, 0.12);
+      --teal: #5ee7df;
+      --purple: #b490f5;
+      --green-wa: #25D366;
+      --green-wa-dark: #1aab52;
+      --text: #e8eaf4;
+      --muted: #7a82a8;
+    }
+
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    /* Ambient glow background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 20%, rgba(94, 231, 223, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 80%, rgba(180, 144, 245, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(94, 231, 223, 0.05),
+        0 30px 80px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(94, 231, 223, 0.04);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TOP BAND */
+    .card-header {
+      position: relative;
+      background: linear-gradient(135deg, #0d1a2a 0%, #12152b 100%);
+      padding: 36px 32px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    }
+
+    .logo-wrap {
+      display: inline-block;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 18px rgba(94, 231, 223, 0.25));
+      transition: filter 0.3s;
+    }
+    .logo-wrap:hover { filter: drop-shadow(0 0 28px rgba(94, 231, 223, 0.45)); }
+
+    .logo-wrap img {
+      height: 64px;
+      width: auto;
+      display: block;
+    }
+
+    .name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--teal), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* BODY */
+    .card-body {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* TAGLINE */
+    .tagline {
+      background: rgba(94, 231, 223, 0.06);
+      border: 1px solid rgba(94, 231, 223, 0.12);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: #a8c8e8;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .tagline strong { color: var(--teal); }
+
+    /* SERVICES */
+    .services {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .service-item:hover {
+      background: rgba(94, 231, 223, 0.06);
+      border-color: rgba(94, 231, 223, 0.15);
+    }
+
+    .service-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-wa  { background: rgba(37, 211, 102, 0.15); }
+    .icon-ai  { background: rgba(180, 144, 245, 0.15); }
+    .icon-auto{ background: rgba(94, 231, 223, 0.12); }
+
+    .service-text strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 1px;
+    }
+    .service-text span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* WHATSAPP BUTTON */
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--green-wa), var(--green-wa-dark));
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 24px;
+      border-radius: 16px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-wa::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(37, 211, 102, 0.35);
+    }
+    .btn-wa:hover::before { opacity: 1; }
+    .btn-wa:active { transform: translateY(0); }
+
+    .btn-wa svg { flex-shrink: 0; }
+
+    .btn-wa-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.85;
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+    }
+
+    /* FOOTER */
+    .card-footer {
+      padding: 14px 32px 22px;
+      text-align: center;
+    }
+
+    .footer-text {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(180, 144, 245, 0.1);
+      border: 1px solid rgba(180, 144, 245, 0.2);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.68rem;
+      color: var(--purple);
+      letter-spacing: 0.05em;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    /* Pulse dot */
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-wa);
+      animation: pulse 1.8s ease infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      50%       { box-shadow: 0 0 0 5px rgba(37, 211, 102, 0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="card-header">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Tera21" />
+    </div>
+    <div class="name">Alan Marques</div>
+    <div class="role">Fundador · IA &amp; Automação de Atendimento</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="card-body">
+
+    <div class="tagline">
+      Transformo seu <strong>WhatsApp</strong> em uma máquina de atendimento com <strong>Inteligência Artificial</strong> — respondendo clientes 24h, sem perder nenhuma venda.
+    </div>
+
+    <div class="services">
+      <div class="service-item">
+        <div class="service-icon icon-wa">💬</div>
+        <div class="service-text">
+          <strong>Agente de Atendimento no WhatsApp</strong>
+          <span>IA que responde, qualifica e agenda automaticamente</span>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon icon-ai">🤖</div>
+        <div class="service-text">
+          <strong>Automação com Inteligência Artificial</strong>
+          <span>Fluxos inteligentes com N8N + ChatGPT</span>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon icon-auto">⚡</div>
+        <div class="service-text">
+          <strong>Presença Digital Profissional</strong>
+          <span>Landing pages, Google Meu Negócio e mais</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <a
+      id="whatsapp-btn"
+      class="btn-wa"
+      href="https://wa.me/5598985708177?text=Ol%C3%A1%20Alan!%20Vi%20seu%20cart%C3%A3o%20e%20quero%20saber%20mais%20sobre%20a%20Tera21."
+      target="_blank"
+      rel="noopener"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <div>
+        Falar com Alan
+        <span class="btn-wa-sub">(98) 98570-8177 · Resposta com IA</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="card-footer">
+    <div class="footer-text">tera21.com.br</div>
+    <div class="ai-badge">
+      <div class="pulse-dot"></div>
+      Atendimento assistido por IA · Online agora
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
